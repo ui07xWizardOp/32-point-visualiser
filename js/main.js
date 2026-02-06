@@ -138,6 +138,9 @@ export function init() {
         document.getElementById('viewport-1').addEventListener('mousedown', () => activateViewport(1));
         document.getElementById('viewport-2').addEventListener('mousedown', () => activateViewport(2));
 
+        // Mobile Sidebar Toggles
+        setupMobileToggles();
+
         console.log('Initialization complete.');
     } catch (error) {
         console.error('Initialization error:', error);
@@ -407,6 +410,57 @@ function setupEventListeners() {
 
     // Window resize
     window.addEventListener('resize', handleResize);
+}
+
+/**
+ * Setup Mobile Sidebar Toggles
+ */
+function setupMobileToggles() {
+    const btnMenu = document.getElementById('btn-toggle-menu');
+    const btnSettings = document.getElementById('btn-toggle-settings');
+    const overlay = document.getElementById('mobile-overlay');
+    const sidebar = document.querySelector('.sidebar');
+    const rightSidebar = document.querySelector('.right-sidebar');
+
+    function closeAll() {
+        sidebar?.classList.remove('mobile-active');
+        rightSidebar?.classList.remove('mobile-active');
+        overlay?.classList.remove('active');
+    }
+
+    // Toggle Left Sidebar (Menu)
+    btnMenu?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = sidebar.classList.contains('mobile-active');
+        closeAll();
+        if (!isOpen) {
+            sidebar.classList.add('mobile-active');
+            overlay.classList.add('active');
+        }
+    });
+
+    // Toggle Right Sidebar (Settings)
+    btnSettings?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = rightSidebar.classList.contains('mobile-active');
+        closeAll();
+        if (!isOpen) {
+            rightSidebar.classList.add('mobile-active');
+            overlay.classList.add('active');
+        }
+    });
+
+    // Close on overlay click
+    overlay?.addEventListener('click', closeAll);
+
+    // Close sidebar when selecting a point group on mobile
+    document.querySelectorAll('.point-group-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (window.innerWidth <= 1024) {
+                closeAll();
+            }
+        });
+    });
 }
 
 /**

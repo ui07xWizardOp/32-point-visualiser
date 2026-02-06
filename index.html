@@ -36,13 +36,24 @@
                 </div>
             </div>
             <nav class="header-nav">
+                <!-- Mobile Toggles -->
+                <button class="mobile-toggle btn-toggle-menu" id="btn-toggle-menu" aria-label="Toggle Point Groups">
+                    <span class="icon">☰</span>
+                </button>
+                <button class="mobile-toggle btn-toggle-settings" id="btn-toggle-settings" aria-label="Toggle Controls">
+                    <span class="icon">⚙️</span>
+                </button>
+
                 <button class="btn-toggle-compare" id="btn-toggle-compare">
                     <span class="icon">⚖️</span> Compare Mode
                 </button>
                 <div class="nav-divider"></div>
-                <a href="#" class="nav-link active">Visualizer</a>
-                <a href="#" class="nav-link" id="nav-about">About</a>
-                <a href="#" class="nav-link" id="nav-help">Help</a>
+                <!-- Desktop Nav Links -->
+                <div class="desktop-nav">
+                    <a href="#" class="nav-link active">Visualizer</a>
+                    <a href="#" class="nav-link" id="nav-about">About</a>
+                    <a href="#" class="nav-link" id="nav-help">Help</a>
+                </div>
             </nav>
         </div>
     </header>
@@ -256,5 +267,7 @@
             }
         });
     </script>
+    <!-- Mobile Overlay Backdrop -->
+    <div class="mobile-overlay" id="mobile-overlay"></div>
 </body>
 </html>
