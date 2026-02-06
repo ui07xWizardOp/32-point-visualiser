@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>32 Point Groups Crystallography Visualizer</title>
+    <meta name="description" content="Research-grade interactive visualization tool for understanding all 32 crystallographic point groups. Perfect for geology students studying Mineralogy.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Import Map for ES Modules (Three.js) -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"
+        }
+    }
+    </script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">💎</span>
+                <div class="logo-text">
+                    <h1>32 Point Groups</h1>
+                    <span class="subtitle">Crystallography Visualizer</span>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <button class="btn-toggle-compare" id="btn-toggle-compare">
+                    <span class="icon">⚖️</span> Compare Mode
+                </button>
+                <div class="nav-divider"></div>
+                <a href="#" class="nav-link active">Visualizer</a>
+                <a href="#" class="nav-link" id="nav-about">About</a>
+                <a href="#" class="nav-link" id="nav-help">Help</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="app-main">
+        <!-- Sidebar - Point Group Selection -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Point Groups</h2>
+                <span class="badge">32</span>
+            </div>
+            
+            <!-- Crystal System Filter -->
+            <div class="crystal-system-filter">
+                <label>Filter by Crystal System</label>
+                <div id="crystal-system-selector" class="crystal-system-buttons"></div>
+            </div>
+            
+            <!-- Point Group Grid -->
+            <div id="point-group-grid" class="point-group-grid"></div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <!-- Main Content Area -->
+        <div class="content-area" id="main-content">
+            
+            <!-- VIEWPORT 1 (LEFT/PRIMARY) -->
+            <div id="viewport-1" class="viewport active" data-id="1">
+                <div class="viewport-label">Viewport 1</div>
+                <!-- Visualization Panels -->
+                <div class="visualization-grid">
+                    <!-- 3D Viewer -->
+                    <section class="panel panel-3d">
+                        <div class="panel-header">
+                            <h3>3D Orbit Visualization</h3>
+                            <div class="panel-actions">
+                                <button class="panel-btn" id="btn-fullscreen-3d-1" title="Fullscreen">
+                                    <span>⛶</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="viewer-3d-1" class="viewer-container"></div>
+                    </section>
+
+                    <!-- Stereonet -->
+                    <section class="panel panel-stereonet">
+                        <div class="panel-header">
+                            <h3>Stereographic Projection</h3>
+                            <div class="panel-actions">
+                                <button class="panel-btn" id="btn-fullscreen-stereo-1" title="Fullscreen">
+                                    <span>⛶</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="stereonet-container-1" class="stereonet-container"></div>
+                    </section>
+                </div>
+
+                <!-- Info Panel -->
+                <section class="panel panel-info">
+                    <div id="info-panel-1" class="info-content">
+                        <div class="info-placeholder">
+                            <span class="placeholder-icon">👆</span>
+                            <p>Select a point group to view details</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VIEWPORT 2 (RIGHT/SECONDARY) -->
+            <div id="viewport-2" class="viewport" data-id="2" style="display: none;">
+                <div class="viewport-label">Viewport 2</div>
+                <!-- Visualization Panels -->
+                <div class="visualization-grid">
+                    <!-- 3D Viewer -->
+                    <section class="panel panel-3d">
+                        <div class="panel-header">
+                            <h3>3D Orbit Visualization</h3>
+                            <div class="panel-actions">
+                                <button class="panel-btn" id="btn-fullscreen-3d-2" title="Fullscreen">
+                                    <span>⛶</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="viewer-3d-2" class="viewer-container"></div>
+                    </section>
+
+                    <!-- Stereonet -->
+                    <section class="panel panel-stereonet">
+                        <div class="panel-header">
+                            <h3>Stereographic Projection</h3>
+                            <div class="panel-actions">
+                                <button class="panel-btn" id="btn-fullscreen-stereo-2" title="Fullscreen">
+                                    <span>⛶</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="stereonet-container-2" class="stereonet-container"></div>
+                    </section>
+                </div>
+
+                <!-- Info Panel -->
+                <section class="panel panel-info">
+                    <div id="info-panel-2" class="info-content">
+                        <div class="info-placeholder">
+                            <span class="placeholder-icon">👆</span>
+                            <p>Select a point group to view details</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+        </div>
+
+        <!-- Right Sidebar - Controls -->
+        <aside class="right-sidebar">
+            <div id="control-panel" class="control-panel"></div>
+            
+            <!-- Legend -->
+            <div class="legend-section">
+                <h3>Legend</h3>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <span class="legend-marker" style="background: #ff3b30;"></span>
+                        <span>Input Vector</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker" style="background: #007aff;"></span>
+                        <span>Orbit Points</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker legend-line" style="background: #00ff88;"></span>
+                        <span>Rotation Axes</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker legend-dashed" style="background: #ff00ff;"></span>
+                        <span>Rotoinversion</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker legend-plane" style="background: rgba(102, 204, 255, 0.5);"></span>
+                        <span>Mirror Planes</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker" style="background: #ffcc00;"></span>
+                        <span>Inversion Center</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>Research-Grade Computational Mineralogy • Built for Geology Students studying Mineralogy</p>
+        <p class="footer-note">All calculations use mathematically rigorous invariant validation</p>
+    </footer>
+
+    <!-- About Modal -->
+    <div id="about-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2>About This Visualizer</h2>
+            <p>This is a <strong>research-grade computational tool</strong> for visualizing all 32 crystallographic point groups.</p>
+            
+            <h3>Features</h3>
+            <ul>
+                <li>Interactive 3D orbit visualization</li>
+                <li>Stereographic projections (lower hemisphere, equal-area)</li>
+                <li>Explicit symmetry element display</li>
+                <li>Mathematical invariant validation</li>
+                <li>Complete database of all 32 point groups</li>
+            </ul>
+            
+            <h3>Mathematical Invariants</h3>
+            <ul>
+                <li><strong>Orbit Multiplicity:</strong> Orbit size equals group order</li>
+                <li><strong>Centroid Stability:</strong> Centroid remains at origin</li>
+                <li><strong>Group Closure:</strong> All transformations stay within orbit</li>
+            </ul>
+            
+            <h3>The 32 Point Groups</h3>
+            <table class="about-table">
+                <tr><th>Crystal System</th><th>Point Groups</th></tr>
+                <tr><td>Triclinic</td><td>1, -1</td></tr>
+                <tr><td>Monoclinic</td><td>2, m, 2/m</td></tr>
+                <tr><td>Orthorhombic</td><td>222, mm2, mmm</td></tr>
+                <tr><td>Tetragonal</td><td>4, -4, 4/m, 422, 4mm, -42m, 4/mmm</td></tr>
+                <tr><td>Trigonal</td><td>3, -3, 32, 3m, -3m</td></tr>
+                <tr><td>Hexagonal</td><td>6, -6, 6/m, 622, 6mm, -6m2, 6/mmm</td></tr>
+                <tr><td>Cubic</td><td>23, m-3, 432, -43m, m-3m</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/main.js"></script>
+    
+    <!-- Modal Toggle Script -->
+    <script>
+        document.getElementById('nav-about')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('about-modal').classList.add('show');
+        });
+        document.querySelector('.modal-close')?.addEventListener('click', () => {
+            document.getElementById('about-modal').classList.remove('show');
+        });
+        document.getElementById('about-modal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'about-modal') {
+                document.getElementById('about-modal').classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
